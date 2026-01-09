@@ -38,7 +38,7 @@ class VBT
 
     public function toVBT($data)
     {
-        $res = $this->doRequest(Config::$baseUrl . '/VbtApi/AddOutgoingInvoice', $data, $this->token);
+        $res = $this->doRequest(Config::$baseUrl . '/VbtApi/AddOutgoingInvoice', $data);
         $data = json_decode($res);
         if (isset($data->ErrorCode)) { // not 200 ok
             return ['error' => true, 'message' => $data->Message];
@@ -51,7 +51,7 @@ class VBT
 
     public function getPdfWithHtml($ettn)
     {
-        $res = $this->doRequest(Config::$baseUrl . '/VbtApi/GetOutgoingInvoiceView', ["Ettn" => $ettn], $this->token);
+        $res = $this->doRequest(Config::$baseUrl . '/VbtApi/GetOutgoingInvoiceView', ["Ettn" => $ettn]);
         $data = json_decode($res);
         return $data->Data->InvoiceHtmlView;
         // header('content-type: text/html; charset=utf-8');
@@ -80,6 +80,22 @@ class VBT
     {
         //GetIncomingInvoice
         $res = $this->doRequest(Config::$baseUrl . "/VbtApi/GetIncomingInvoice?id={$id}", [], 'get');
+        $data = json_decode($res);
+        return $data;
+    }
+
+    public function outgoingInvoiceList($criteria)
+    {
+        //GetOutgoingInvoiceList
+        $res = $this->doRequest(Config::$baseUrl . '/VbtApi/GetOutgoingInvoiceList', $criteria);
+        $data = json_decode($res);
+        return $data;
+    }
+
+    public function outgoingInvoiceDetail($id)
+    {
+        //GetOutgoingInvoice
+        $res = $this->doRequest(Config::$baseUrl . "/VbtApi/GetOutgoingInvoice?id={$id}", [], 'get');
         $data = json_decode($res);
         return $data;
     }
